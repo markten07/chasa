@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돌아오지 못한 차사 — 진행 화면</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Nanum+Brush+Script&display=swap">
+<link rel="stylesheet" href="assets/chasa.css?v=11">
+<style>
+#satofig .m1 { position: absolute; inset: 0; opacity: 0; }
+#satofig.talk .m1 { opacity: 1; }
+#satofig.talk .m0 { opacity: 0; }
+</style>
+</head>
+<body class="host">
+<div id="stage">
+  <div class="top">
+    <div class="plaque"><div class="face"></div><div><small id="psmall">돌아오지 못한 차사</small><b id="ptitle">모이는 중</b></div></div>
+    <div class="topright"><div class="staff"><span>직원용</span><button class="btn sm" id="prev">이전 단계</button><button class="btn sm wood" id="next">다음 단계</button><button class="btn sm" id="bgm">음악 켜짐</button><button class="btn sm" id="newgame">새 게임</button></div><span class="clock" id="clock"></span></div>
+  </div>
+  <div class="mid">
+    <main id="board">
+      <div class="panel paper" id="panel">
+        <div class="sayhead">
+          <div class="fig" id="satofig"></div>
+          <div class="saybox"><h2 id="btitle"></h2><div class="say" aria-live="polite"><p id="saytext"></p><span class="dots" id="saydots"></span></div></div>
+          <div id="headright"></div>
+        </div>
+        <div id="content"></div>
+      </div>
+    </main>
+    <aside id="people" aria-label="네 사람"></aside>
+  </div>
+</div>
+
+<div id="cinema" hidden>
+  <video id="video" playsinline controls preload="metadata"></video>
+  <div class="bar"><button class="btn sm" id="skipvid">건너뛰기</button></div>
+  <button class="btn red" id="playnow" hidden>눌러서 영상 시작</button>
+</div>
+
+<div id="qrpop" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="assets/chasa-config.js?v=1"></script>
+<script src="assets/chasa-data.js?v=8"></script>
+<script src="assets/chasa-art.js?v=1"></script>
+<script src="assets/chasa-sync.js?v=1"></script>
+<script src="assets/vendor/qrcode-generator-1.4.4.js"></script>
+<script src="assets/chasa-host.js?v=15"></script>
+</body>
+</html>

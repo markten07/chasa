@@ -1,0 +1,8 @@
+# 공개 저장소에는 게임에 필요한 파일만 올린다
+.DS_Store
+docs/
+generated_images/
+tools/
+simulator/
+tutorial/
+README.md

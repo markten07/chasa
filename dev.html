@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돌아오지 못한 차사 — 한 화면 시험</title>
+<style>
+  body { margin: 0; background: #1a1620; color: #f5ead2; font: 14px 'Apple SD Gothic Neo', sans-serif; }
+  header { padding: 8px 14px; display: flex; gap: 14px; align-items: center; }
+  header b { font-size: 16px; }
+  button { font: inherit; padding: 4px 12px; }
+  .host { width: 100%; aspect-ratio: 16 / 9; max-height: 62vh; border: 0; display: block; background: #000; }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px; }
+  .phones iframe { width: 100%; height: 760px; border: 3px solid #6b4428; border-radius: 14px; background: #f5ead2; }
+</style>
+</head>
+<body>
+<header><b>한 화면 시험</b><span>진행 화면 1개 + 휴대폰 4개. 이 기기 안에서만 이어집니다(서버를 쓰지 않음).</span><button id="reset">새 방으로 다시</button></header>
+<iframe class="host" id="host" src="index.html?local=1" title="진행 화면"></iframe>
+<div class="phones" id="phones"></div>
+<script>
+/* 진행 화면이 방을 만들면 그 방 이름으로 휴대폰 네 개를 연다 */
+const timer = setInterval(() => {
+  const code = sessionStorage.getItem('chasaHostRoom');
+  if (!code) return;
+  clearInterval(timer);
+  document.getElementById('phones').innerHTML = [1, 2, 3, 4].map(n => `<iframe src="${n}.html?r=${code}&local=1" title="휴대폰 ${n}"></iframe>`).join('');
+}, 300);
+document.getElementById('reset').onclick = () => { sessionStorage.removeItem('chasaHostRoom'); location.reload(); };
+</script>
+<script src="tests/sim.js"></script>
+</body>
+</html>
