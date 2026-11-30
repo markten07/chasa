@@ -168,7 +168,8 @@
     const p = R.phase;
     $('#board').hidden = p === 'prologue' || p === 'truth';
     if (p === 'lobby') return set('호패를 받으시오',
-      `<div class="qrgrid">${QR.map((n, i) => `<button class="qrc" data-qr="${i}" aria-label="${QRNAME[i]} 호패 그림 크게 보기">${qrSvg(joinUrl(n))}<span>${QRNAME[i]}</span></button>`).join('')}</div>`,
+      `<div class="qrgrid">${QR.map((n, i) => { const on = R.players?.[ORDER.find(r => ROLES[r].no === n)]?.in;       // 누가 들어온 호패는 흐리게. 눌러서 크게 보기는 그대로(같은 휴대폰이 다시 들어올 때)
+        return `<button class="qrc ${on ? 'taken' : ''}" data-qr="${i}" aria-label="${QRNAME[i]} 호패 그림 크게 보기">${qrSvg(joinUrl(n))}${on ? '<em>들어왔소</em>' : ''}<span>${QRNAME[i]}</span></button>`; }).join('')}</div>`,
       `<div class="roomname"><small>방 이름</small><b>${NET.room}</b></div>`);
     if (p === 'prologue' || p === 'truth') return set(PHASES[p], '');
     if (p === 'rules') return set('사또의 당부', `<div class="rules">${RULES.map((r, i) => `<div class="rule"><i>${i + 1}</i><div><b>${r[0]}</b><span>${r[1]}</span></div></div>`).join('')}</div>`);

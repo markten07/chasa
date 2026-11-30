@@ -124,6 +124,11 @@ body.host { overflow: hidden; }
 .qrc svg { width: 100%; height: auto; display: block; }
 .qrc { cursor: zoom-in; transition: transform .12s; }
 .qrc:hover { transform: translateY(-4px); }
+.qrc { position: relative; }
+.qrc.taken { background: var(--hanji3); box-shadow: none; }
+.qrc.taken svg { opacity: .16; filter: grayscale(1); }
+.qrc.taken span { color: var(--ink3); }
+.qrc em { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-8deg); padding: 6px 16px; border: 4px solid var(--red); border-radius: 10px; background: var(--cream); color: var(--red); font: normal 400 34px/1 var(--brush); white-space: nowrap; }
 #qrpop { position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; padding: 24px; background: rgba(20, 14, 10, .82); }
 .qrbig { width: 620px; zoom: var(--k, 1); text-align: center; }
 .qrbig .qrsvg { background: var(--cream); border: 4px solid var(--ink); border-radius: 14px; padding: 6px; }
